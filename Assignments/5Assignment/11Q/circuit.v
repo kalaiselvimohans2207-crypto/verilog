@@ -1,3 +1,4 @@
+//For the below RTL schematic write the RTL snippet
 module sequential_circuit(
     input x1,x2,x3,
     input clk,
