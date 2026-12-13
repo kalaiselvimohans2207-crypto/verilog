@@ -1,0 +1,400 @@
+$date
+	Fri Dec 11 07:49:13 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module master_write_tb $end
+$var wire 1 ! sda $end
+$var wire 1 " scl $end
+$var wire 1 # done $end
+$var wire 1 $ busy $end
+$var wire 1 % ack $end
+$var reg 1 & clk $end
+$var reg 8 ' data_in [7:0] $end
+$var reg 1 ( rst $end
+$var reg 1 ) slave_ack $end
+$var reg 7 * slave_addr [6:0] $end
+$var reg 1 + start $end
+$scope module dut $end
+$var wire 1 & clk $end
+$var wire 8 , data_in [7:0] $end
+$var wire 1 ( rst $end
+$var wire 1 ! sda $end
+$var wire 7 - slave_addr [6:0] $end
+$var wire 1 + start $end
+$var parameter 3 . ADDR $end
+$var parameter 3 / DATA $end
+$var parameter 3 0 IDLE $end
+$var parameter 3 1 START $end
+$var parameter 3 2 STOP $end
+$var reg 1 % ack $end
+$var reg 8 3 address_byte [7:0] $end
+$var reg 4 4 bit_count [3:0] $end
+$var reg 1 $ busy $end
+$var reg 8 5 data_reg [7:0] $end
+$var reg 1 # done $end
+$var reg 1 6 phase $end
+$var reg 1 " scl $end
+$var reg 1 7 sda_drive_low $end
+$var reg 3 8 state [2:0] $end
+$var reg 1 9 write $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 2
+b1 1
+b0 0
+b11 /
+b10 .
+$end
+#0
+$dumpvars
+09
+b0 8
+07
+06
+bx 5
+b0 4
+bx 3
+b1001101 -
+b11100010 ,
+0+
+b1001101 *
+1)
+1(
+b11100010 '
+0&
+0%
+0$
+0#
+1"
+1!
+$end
+#5
+1&
+#10
+0&
+#15
+1&
+#20
+0&
+0(
+#25
+1&
+#30
+0&
+1+
+#35
+b1 8
+1$
+b111 4
+b11100010 5
+b10011010 3
+1&
+#40
+0&
+#45
+0!
+b10 8
+19
+17
+1&
+#50
+0&
+0+
+#55
+1!
+16
+07
+0"
+1&
+#60
+0&
+#65
+06
+b110 4
+1"
+1&
+#70
+0&
+#75
+0!
+16
+17
+0"
+1&
+#80
+0&
+#85
+06
+b101 4
+1"
+1&
+#90
+0&
+#95
+16
+0"
+1&
+#100
+0&
+#105
+06
+b100 4
+1"
+1&
+#110
+0&
+#115
+1!
+16
+07
+0"
+1&
+#120
+0&
+#125
+06
+b11 4
+1"
+1&
+#130
+0&
+#135
+16
+0"
+1&
+#140
+0&
+#145
+06
+b10 4
+1"
+1&
+#150
+0&
+#155
+0!
+16
+17
+0"
+1&
+#160
+0&
+#165
+06
+b1 4
+1"
+1&
+#170
+0&
+#175
+1!
+16
+07
+0"
+1&
+#180
+0&
+#185
+06
+b0 4
+1"
+1&
+#190
+0&
+#195
+0!
+16
+17
+0"
+1&
+#200
+0&
+#205
+06
+09
+1"
+1&
+#210
+0&
+#215
+0!
+0)
+16
+07
+0"
+1&
+#220
+0&
+#225
+06
+19
+b111 4
+b11 8
+1%
+1"
+1&
+#230
+0&
+#235
+1!
+1)
+16
+0"
+1&
+#240
+0&
+#245
+06
+b110 4
+1"
+1&
+#250
+0&
+#255
+16
+0"
+1&
+#260
+0&
+#265
+06
+b101 4
+1"
+1&
+#270
+0&
+#275
+16
+0"
+1&
+#280
+0&
+#285
+06
+b100 4
+1"
+1&
+#290
+0&
+#295
+0!
+16
+17
+0"
+1&
+#300
+0&
+#305
+06
+b11 4
+1"
+1&
+#310
+0&
+#315
+16
+0"
+1&
+#320
+0&
+#325
+06
+b10 4
+1"
+1&
+#330
+0&
+#335
+16
+0"
+1&
+#340
+0&
+#345
+06
+b1 4
+1"
+1&
+#350
+0&
+#355
+1!
+16
+07
+0"
+1&
+#360
+0&
+#365
+06
+b0 4
+1"
+1&
+#370
+0&
+#375
+0!
+16
+17
+0"
+1&
+#380
+0&
+#385
+06
+09
+1"
+1&
+#390
+0&
+#395
+0!
+0)
+16
+07
+0"
+1&
+#400
+0&
+#405
+06
+b100 8
+1"
+1&
+#410
+0&
+#415
+1)
+16
+17
+0"
+1&
+#420
+0&
+#425
+b0 8
+06
+1#
+0$
+1"
+1&
+#430
+0&
+#435
+1!
+07
+0#
+1&
+#440
+0&
+#445
+1&
+#446

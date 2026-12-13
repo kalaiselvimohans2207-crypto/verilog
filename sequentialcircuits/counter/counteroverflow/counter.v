@@ -5,7 +5,7 @@ input en,
 output reg[N-1:0] out,
 output tc
 );
-always@(posedge clk)begin
+always@(posedge clk or posedge rst)begin
 if(rst)
 out<=1'b0;
 else if(en)

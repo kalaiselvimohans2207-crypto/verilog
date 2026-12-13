@@ -30,7 +30,7 @@ end
         en = 0;
 
        // Keep reset active for 2 clock cycles
-        #20;
+        #1;
         rst = 0;
 
         // Enable counting

@@ -1,0 +1,57 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x6111b4f04660 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x6111b4f17a10 .scope module, "tb_inverter" "tb_inverter" 3 1;
+ .timescale 0 0;
+L_0x6111b4f2a0c0 .functor BUFT 1, V_0x6111b4f29d20_0/m, C4<0>, C4<0>, C4<0>;
+v0x6111b4f29e40_0 .var "a", 0 0;
+v0x6111b4f29f10_0 .net "y", 0 0, L_0x6111b4f2a0c0;  1 drivers
+S_0x6111b4f17ba0 .scope module, "dut" "inverter" 3 6, 4 2 0, S_0x6111b4f17a10;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /OUTPUT 1 "y";
+P_0x6111b4f17d80 .param/l "TFall" 0 4 9, +C4<00000000000000000000000000000011>;
+P_0x6111b4f17dc0 .param/l "TRise" 0 4 8, +C4<00000000000000000000000000000101>;
+P_0x6111b4f17e00 .param/l "tpd" 0 4 10, +C4<00000000000000000000000000001010>;
+L_0x6111b4f29fb0 .functor NOT 1, v0x6111b4f29e40_0, C4<0>, C4<0>, C4<0>;
+v0x6111b4ede5e0_0 .net "a", 0 0, v0x6111b4f29e40_0;  1 drivers
+v0x6111b4f29d20_0 .net "y", 0 0, V_0x6111b4f29d20_0/m;  1 drivers
+  .scope S_0x6111b4f17ba0;
+V_0x6111b4f29d20_0/m .modpath 1 L_0x6111b4f29fb0 v0x6111b4f29d20_0,
+   v0x6111b4f29e40_0 (5,3,5, 5,3,3, 5,5,3, 3,5,3) v0x6111b4ede5e0_0;
+    .scope S_0x6111b4f17a10;
+T_0 ;
+    %vpi_call/w 3 13 "$dumpfile", "inverter.vcd" {0 0 0};
+    %vpi_call/w 3 14 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x6111b4f17a10 {0 0 0};
+    %vpi_call/w 3 16 "$monitor", "Time=%0t A=%b Y=%b", $time, v0x6111b4f29e40_0, v0x6111b4f29f10_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x6111b4f29e40_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x6111b4f29e40_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x6111b4f29e40_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x6111b4f29e40_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call/w 3 30 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "-";
+    "tb_inverter.v";
+    "inverter.v";

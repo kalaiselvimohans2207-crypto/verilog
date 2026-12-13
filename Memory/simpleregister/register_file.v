@@ -11,8 +11,6 @@ always@(posedge clk)begin
 if(we)
 mem[waddr]<=wdata;
 end
+assign rdata = mem[raddr];
 
-always @(*) begin
-    rdata = mem[raddr];
-end
 endmodule

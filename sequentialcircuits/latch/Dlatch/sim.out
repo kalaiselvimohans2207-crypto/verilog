@@ -1,0 +1,88 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+S_0x5e1ca9aa0490 .scope module, "tb_dlatch" "tb_dlatch" 2 3;
+ .timescale -9 -12;
+v0x5e1ca9af08f0_0 .var "clk", 0 0;
+v0x5e1ca9af09e0_0 .var "d", 0 0;
+v0x5e1ca9af0af0_0 .net "q", 0 0, L_0x5e1ca9af0db0;  1 drivers
+v0x5e1ca9af0be0_0 .net "qb", 0 0, L_0x5e1ca9af0e20;  1 drivers
+S_0x5e1ca9aa0620 .scope module, "dut" "D_latch" 2 11, 3 1 0, S_0x5e1ca9aa0490;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "d";
+    .port_info 2 /OUTPUT 1 "q";
+    .port_info 3 /OUTPUT 1 "qb";
+L_0x5e1ca9af0f50 .functor NOT 1, v0x5e1ca9af09e0_0, C4<0>, C4<0>, C4<0>;
+v0x5e1ca9af0560_0 .net "clk", 0 0, v0x5e1ca9af08f0_0;  1 drivers
+v0x5e1ca9af0620_0 .net "d", 0 0, v0x5e1ca9af09e0_0;  1 drivers
+v0x5e1ca9af06f0_0 .net "q", 0 0, L_0x5e1ca9af0db0;  alias, 1 drivers
+v0x5e1ca9af07f0_0 .net "qb", 0 0, L_0x5e1ca9af0e20;  alias, 1 drivers
+S_0x5e1ca9adb7c0 .scope module, "SR" "SR_latch_NAND" 3 8, 4 1 0, S_0x5e1ca9aa0620;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "s";
+    .port_info 2 /INPUT 1 "r";
+    .port_info 3 /OUTPUT 1 "q";
+    .port_info 4 /OUTPUT 1 "qb";
+L_0x5e1ca9af0cd0 .functor NAND 1, v0x5e1ca9af09e0_0, v0x5e1ca9af08f0_0, C4<1>, C4<1>;
+L_0x5e1ca9af0d40 .functor NAND 1, L_0x5e1ca9af0f50, v0x5e1ca9af08f0_0, C4<1>, C4<1>;
+L_0x5e1ca9af0db0 .functor NAND 1, L_0x5e1ca9af0cd0, L_0x5e1ca9af0e20, C4<1>, C4<1>;
+L_0x5e1ca9af0e20 .functor NAND 1, L_0x5e1ca9af0d40, L_0x5e1ca9af0db0, C4<1>, C4<1>;
+v0x5e1ca9aa0870_0 .net "clk", 0 0, v0x5e1ca9af08f0_0;  alias, 1 drivers
+v0x5e1ca9af0010_0 .net "q", 0 0, L_0x5e1ca9af0db0;  alias, 1 drivers
+v0x5e1ca9af00d0_0 .net "qb", 0 0, L_0x5e1ca9af0e20;  alias, 1 drivers
+v0x5e1ca9af0170_0 .net "r", 0 0, L_0x5e1ca9af0f50;  1 drivers
+v0x5e1ca9af0230_0 .net "s", 0 0, v0x5e1ca9af09e0_0;  alias, 1 drivers
+v0x5e1ca9af0340_0 .net "w1", 0 0, L_0x5e1ca9af0cd0;  1 drivers
+v0x5e1ca9af0400_0 .net "w2", 0 0, L_0x5e1ca9af0d40;  1 drivers
+    .scope S_0x5e1ca9aa0490;
+T_0 ;
+    %vpi_call 2 21 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 22 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x5e1ca9aa0490 {0 0 0};
+    %vpi_call 2 24 "$monitor", "Time=%0t | clk=%b | d=%b | q=%b | qb=%b", $time, v0x5e1ca9af08f0_0, v0x5e1ca9af09e0_0, v0x5e1ca9af0af0_0, v0x5e1ca9af0be0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5e1ca9af08f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5e1ca9af08f0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5e1ca9af08f0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5e1ca9af08f0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5e1ca9af09e0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 39 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "tb_dlatch.v";
+    "dlatch.v";
+    "sr_latch_nand.v";

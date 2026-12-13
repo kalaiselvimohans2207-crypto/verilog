@@ -1,0 +1,26 @@
+digraph "counter" {
+label="counter";
+rankdir="LR";
+remincross=true;
+n3 [ shape=octagon, label="clk", color="black", fontcolor="black" ];
+n4 [ shape=octagon, label="en", color="black", fontcolor="black" ];
+n5 [ shape=octagon, label="out", color="black", fontcolor="black" ];
+n6 [ shape=octagon, label="rst", color="black", fontcolor="black" ];
+n7 [ shape=octagon, label="tc", color="black", fontcolor="black" ];
+v0 [ label="1'1" ];
+c11 [ shape=record, label="{{<p8> A|<p9> B}|$2\n$add|{<p10> Y}}",  ];
+c12 [ shape=record, label="{{<p8> A|<p9> B}|$4\n$and|{<p10> Y}}",  ];
+c18 [ shape=record, label="{{<p13> ARST|<p14> CLK|<p15> D|<p16> EN}|$8\n$adffe|{<p17> Q}}",  ];
+c19 [ shape=record, label="{{<p8> A}|$3\n$reduce_and|{<p10> Y}}",  ];
+c11:p10:e -> c18:p15:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+c19:p10:e -> c12:p9:w [color="black", fontcolor="black", label=""];
+n3:e -> c18:p14:w [color="black", fontcolor="black", label=""];
+n4:e -> c12:p8:w [color="black", fontcolor="black", label=""];
+n4:e -> c18:p16:w [color="black", fontcolor="black", label=""];
+c18:p17:e -> n5:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n5:e -> c11:p8:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n5:e -> c19:p8:w [color="black", fontcolor="black", style="setlinewidth(3)", label=""];
+n6:e -> c18:p13:w [color="black", fontcolor="black", label=""];
+c12:p10:e -> n7:w [color="black", fontcolor="black", label=""];
+v0:e -> c11:p9:w [color="black", fontcolor="black", label=""];
+}

@@ -1,20 +1,12 @@
-
 module random_generator;
-
-    integer random_num;
-    integer temp;
-
+    reg signed [7:0] a;
     initial begin
-        random_num = 0;
 
-        forever begin
+        for(integer i = 0 ; i <= 200 ; i = i + 1) begin
+            a = $urandom_range(-100,100);
+            $write("%d\n",(a>100 || a<-100)?0:a);
             #10;
-
-            temp = $random & 32'h7fffffff;
-
-            random_num = (temp % 201) - 100;
         end
     end
-
 endmodule
 

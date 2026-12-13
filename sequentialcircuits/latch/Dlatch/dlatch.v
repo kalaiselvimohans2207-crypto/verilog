@@ -1,8 +1,8 @@
 module D_latch(
     input clk,
     input d,
-    output q,
-    output qb
+    output wire q,
+    output wire qb
 );
 
     SR_latch_NAND SR(

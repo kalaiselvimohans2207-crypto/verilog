@@ -2,8 +2,8 @@ module SR_latch_NAND (
     input clk,
     input s,
     input r,
-    output reg q,
-    output reg qb
+    output wire q,
+    output  wire qb
 );
     
     wire w1,w2;
